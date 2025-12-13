@@ -2,19 +2,19 @@
 
 // Canonical form
 Bureaucrat::Bureaucrat()
-    : _name("Default"), _grade(150)
+    : name("Default"), grade(150)
 {
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat& other)
-    : _name(other._name), _grade(other._grade)
+    : name(other.name), grade(other.grade)
 {
 }
 
 Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 {
     if (this != &other)
-        this->_grade = other._grade;
+        this->grade = other.grade;
     return *this;
 }
 
@@ -24,7 +24,7 @@ Bureaucrat::~Bureaucrat()
 
 // Main constructor
 Bureaucrat::Bureaucrat(const std::string& name, int grade)
-    : _name(name), _grade(grade)
+    : name(name), grade(grade)
 {
     if (grade < 1)
         throw Bureaucrat::GradeTooHighException();
@@ -34,24 +34,24 @@ Bureaucrat::Bureaucrat(const std::string& name, int grade)
 
 // Getters
 const std::string& Bureaucrat::getName() const {
-    return this->_name;
+    return this->name;
 }
 
 int Bureaucrat::getGrade() const {
-    return this->_grade;
+    return this->grade;
 }
 
 // Grade modifiers
 void Bureaucrat::incrementGrade() {
-    if (_grade <= 1)
+    if (grade < 1)
         throw Bureaucrat::GradeTooHighException();
-    _grade--;
+    grade--;
 }
 
 void Bureaucrat::decrementGrade() {
-    if (_grade >= 150)
+    if (grade > 150)
         throw Bureaucrat::GradeTooLowException();
-    _grade++;
+    grade++;
 }
 
 // Exceptions
